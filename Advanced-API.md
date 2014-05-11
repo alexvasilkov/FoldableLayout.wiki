@@ -4,8 +4,8 @@ You can implement custom fold shading using `FoldShading` interface, or you can 
 
 `GlanceFoldShading` usage example:
 
-    Bitmap glance = ((BitmapDrawable) getResources().getDrawable(R.drawable.unfold_glance)).getBitmap();
-    mUnfoldableView.setFoldShading(new GlanceFoldShading(this, glance));
+        Bitmap glance = ((BitmapDrawable) getResources().getDrawable(R.drawable.unfold_glance)).getBitmap();
+        mUnfoldableView.setFoldShading(new GlanceFoldShading(this, glance));
 
 Note that `setFoldShading()` method should be called before `setAdapter()` (or before `unfold()` in case of `UnfoldableView`)
 
