@@ -4,40 +4,49 @@ You can implement custom fold shading using `FoldShading` interface, or you can 
 
 `GlanceFoldShading` usage example:
 
-        Bitmap glance = ((BitmapDrawable) getResources().getDrawable(R.drawable.unfold_glance)).getBitmap();
-        mUnfoldableView.setFoldShading(new GlanceFoldShading(this, glance));
+    Bitmap glance = ((BitmapDrawable) getResources().getDrawable(R.drawable.unfold_glance)).getBitmap();
+    mUnfoldableView.setFoldShading(new GlanceFoldShading(this, glance));
 
 Note that `setFoldShading()` method should be called before `setAdapter()` (or before `unfold()` in case of `UnfoldableView`)
 
 ### FoldableListLayout methods ###
 
 Set up adapter:
+
     setAdapter(BaseAdapter adapter)
 
 Smooth scroll to item:
+
     scrollToPosition(int index)
 
 ### UnfoldableView methods ###
 
 Start details view unfolding
+
     unfold(View coverView, View detailsView)
 
 Folding back from details view to cover view
+
     foldBack()
 
 Checking if unfolding animation is in place
+
     isUnfolding()
 
 Checking if folding back animation is in place
+
     isFoldingBack()
 
 Checking if details view is fully unfolded
+
     isUnfolded()
 
 Setting up folding listener
+
     setOnFoldingListener(OnFoldingListener listener)
 
 If your list adapter may be invalidated during details unfolding, you should ensure `UnfoldableView` is still using correct `coverView`. That mean you should find correct `coverView` (scrolling to it if necessary) and update `UnfoldableView` using:
+
     changeCoverView(View coverView)
 
 ### Folding listener ###
@@ -51,6 +60,3 @@ If your list adapter may be invalidated during details unfolding, you should ens
     void onFoldProgress(UnfoldableView unfoldableView, float progress);
 
 Where `progress` parameter changes from 0 (folded state, only cover view is visible) to 1 (unfolded state, only details view is visible).
-
-### Changing cover view during unfolding ###
-
