@@ -1,5 +1,3 @@
-### Foldable list usage ###
-
 1. Add `FoldableListLayout` to you layout:
 
      ```
