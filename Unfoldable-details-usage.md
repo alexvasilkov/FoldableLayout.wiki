@@ -1,5 +1,3 @@
-### Unfoldable details usage ###
-
 1. Create layout for your activity as following:
 
     ```
