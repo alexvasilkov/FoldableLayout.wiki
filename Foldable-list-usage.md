@@ -1,7 +1,7 @@
 1. Add `FoldableListLayout` to you layout:
 
      ```
-    <com.alexvasilkov.foldablelayout.FoldableListLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    <com.alexvasilkov.foldablelayout.FoldableListLayout
         android:id="@+id/foldable_list"
         android:layout_width="match_parent"
         android:layout_height="wrap_content" />
