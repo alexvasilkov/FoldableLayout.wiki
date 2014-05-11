@@ -102,9 +102,7 @@ After that you can start unfolding details with:
     Note, that it must not be a list item's entire layout, since `UnfoldableView` will try to remove it
     from it's parent, but `ListView` does not support children removal.
 
-5. If your list adapter may be invalidated during details unfolding, you should ensure `UnfoldableView` is still using
-correct `coverView`. That mean you should find correct `coverView` (scrolling to it if necessary)
-and update `UnfoldableView` with:
+5. If your list adapter may be invalidated during details unfolding, you should ensure `UnfoldableView` is still using correct `coverView`. That mean you should find correct `coverView` (scrolling to it if necessary) and update `UnfoldableView` using:
 
     ```
     mUnfoldableView.changeCoverView(coverView);
