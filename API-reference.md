@@ -19,7 +19,13 @@ Smooth scroll to item:
 
     scrollToPosition(int index)
 
+Enabling / disabling gestures control (enabled by default). Useful when layout content is scrollable.
+
+    setGesturesEnabled(boolean isGesturesEnabled)
+
 ### UnfoldableView methods ###
+
+All methods of FoldableListLayout.
 
 Start details view unfolding
 
