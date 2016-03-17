@@ -2,34 +2,56 @@
 
     ```
     <FrameLayout
+        xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:tools="http://schemas.android.com/tools"
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
-        <ListView
-            android:id="@+id/list_view"
+        <com.alexvasilkov.foldablelayout.sample.views.OrientationRecyclerView
+            android:id="@+id/recycler_view"
             android:layout_width="match_parent"
-            android:layout_height="match_parent" />
+            android:layout_height="match_parent"
+            android:cacheColorHint="@android:color/transparent"
+            android:clipToPadding="false"
+            android:fadeScrollbars="true"
+            android:padding="@dimen/item_margin"
+            android:scrollbarStyle="outsideOverlay"/>
 
         <View
             android:id="@+id/touch_interceptor_view"
             android:layout_width="match_parent"
-            android:layout_height="match_parent" />
+            android:layout_height="match_parent"/>
 
-        <FrameLayout
+        <LinearLayout
             android:id="@+id/details_layout"
             android:layout_width="match_parent"
-            android:layout_height="match_parent">
+            android:layout_height="match_parent"
+            android:background="#333"
+            android:orientation="vertical">
 
             ...
 
-        </FrameLayout>
+        </LinearLayout>
 
         <com.alexvasilkov.foldablelayout.UnfoldableView
             android:id="@+id/unfoldable_view"
             android:layout_width="match_parent"
-            android:layout_height="match_parent" />
+            android:layout_height="match_parent"/>
+
     </FrameLayout>
     ```
+
+    If you want to have horizontal functionality as well add separate `landscape` XML layout file and define `UnfoldableView` as below.
+        
+    ```
+    <com.alexvasilkov.foldablelayout.UnfoldableView
+        android:id="@+id/unfoldable_view"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:fll_orientation="horizontal"/>
+    ```
+    
+    Also, remember to set horizontal `LayoutManager` your `RecyclerView`. You can see how it is done automatically with `OrientationRecyclerView` in the sample app.
 
 2. Initialize layout:
 
@@ -39,8 +61,12 @@
         super.onCreate(savedInstanceState);
         setContentView(...);
 
-        mListView = (ListView) findViewById(R.id.list_view);
-        mListView.setAdapter(...);
+        RecyclerView recyclerView = Views.find(this, R.id.recycler_view);
+        PaintingsRecyclerAdapter paintingAdapter = new PaintingsRecyclerAdapter(this);
+        paintingAdapter.setPaintingClickListener(this);
+        recyclerView.setLayoutManager(new LinearLayoutManager(this));
+        recyclerView.addItemDecoration(new MarginDecoration(this));
+        recyclerView.setAdapter(paintingAdapter);
 
         mListTouchInterceptor = findViewById(R.id.touch_interceptor_view);
         mListTouchInterceptor.setClickable(false);
