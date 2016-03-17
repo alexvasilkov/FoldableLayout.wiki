@@ -23,6 +23,11 @@ Enabling / disabling gestures control (enabled by default). Useful when layout c
 
     setGesturesEnabled(boolean isGesturesEnabled)
 
+Setter and Getter for the layout folding orientation. Possible values are `HORIZONTAL = 0` and `VERTICAL = 1`. Default orientation is `VERTICAL`.
+
+    void setOrientation(int orientation)
+    int getOrientation()
+
 ### UnfoldableView methods ###
 
 All methods of FoldableListLayout.
